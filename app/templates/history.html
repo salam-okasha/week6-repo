@@ -1,0 +1,41 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>History</title>
+     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+    <nav>
+        <h2>Sentiment Analyzer</h2>
+    </nav>
+</header>
+
+<main>
+    <h2>Analysis History</h2>
+
+    <section>
+        <input type="date">
+        <select>
+            <option>All</option>
+            <option>Positive</option>
+            <option>Negative</option>
+        </select>
+    </section>
+
+    <table>
+        <tr>
+            <th>Text</th>
+            <th>Result</th>
+            <th>Date</th>
+        </tr>
+        <tr>
+            <td>Sample text...</td>
+            <td>Positive</td>
+            <td>2026-04-20</td>
+        </tr>
+    </table>
+</main>
+</body>
+</html>

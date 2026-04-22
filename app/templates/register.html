@@ -1,0 +1,62 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='auth.css') }}">
+</head>
+
+<body>
+    <main>
+        <section class="auth-container">
+            <h1>Register</h1>
+
+            <form onsubmit="register(event)">
+                <input id="username" type="text" placeholder="Username" required>
+                <input id="email" type="email" placeholder="Email" required>
+                <input id="password" type="password" placeholder="Password" required>
+
+                <button type="submit">Register</button>
+            </form>
+
+            <p>Already have an account? <a href="/login">Login</a></p>
+        </section>
+    </main>
+
+<script>
+async function register(event) {
+    event.preventDefault(); 
+
+    console.log("REGISTER CLICKED"); // debug
+
+    const username = document.getElementById("username").value;
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
+
+    const response = await fetch("http://127.0.0.1:5000/api/auth/register", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            username: username,
+            email: email,
+            password: password,
+            skills: []
+        })
+    });
+
+    const data = await response.json();
+    console.log(data);
+
+    if (data.token || data.user_id) {
+        alert("Registration successful!");
+        window.location.href = "/profile";
+    } else {
+        alert(data.message || "Registration failed");
+    }
+}
+</script>
+
+</body>
+</html>

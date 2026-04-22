@@ -28,6 +28,7 @@ analysis_history = Table(
 )
 
 
+
 model_performance = Table(
     "model_performance",
     metadata,
@@ -38,3 +39,4 @@ model_performance = Table(
     Column("training_date", DateTime),
     Column("is_active", Boolean, default=False),
 )
+

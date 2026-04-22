@@ -1,0 +1,60 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analyze</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='auth.css') }}">
+</head>
+<script>
+async function analyzeText() {
+
+    const text = document.querySelector("textarea").value;
+
+    const response = await fetch("http://127.0.0.1:5000/api/analyze", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            text: text
+        })
+    });
+
+    const data = await response.json();
+
+    console.log(data);
+
+    document.querySelector("section h3 + p").innerText =
+        "Sentiment: " + data.sentiment;
+}
+</script> 
+<body>
+<header>
+    <nav>
+        <h2>Sentiment Analyzer</h2>
+        <ul>
+            <li><a href="/analyze">Analyze</a></li>
+            <li><a href="/history">History</a></li>
+            <li><a href="/login">Login</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+    <section>
+        <h2>Analyze Text</h2>
+        <textarea placeholder="Enter text here..."></textarea>
+        <button>Analyze</button>
+    </section>
+
+    <section>
+        <h3>Results</h3>
+        <p>Sentiment: --</p>
+    </section>
+</main>
+
+<footer>
+    <p>© 2026 Sentiment Analyzer</p>
+</footer>
+</body>
+</html>
